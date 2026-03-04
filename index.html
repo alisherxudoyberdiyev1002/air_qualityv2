@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Asia Air Quality Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-cloud"></i> Central Asia Air Quality Dashboard</h1>
+                <div class="header-info">
+                    <span class="last-update">Last updated: <span id="updateTime">--:--</span></span>
+                    <button id="refreshBtn" class="btn-refresh"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Alert Banner -->
+        <div id="alertBanner" class="alert-banner hidden">
+            <div class="alert-content">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="alert-message">
+                    <h3 id="alertTitle">Alert</h3>
+                    <p id="alertText"></p>
+                </div>
+                <button class="btn-close"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- Left Sidebar - Cities List -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Central Asian Cities</h2>
+                    <input type="search" id="searchCities" placeholder="Search cities..." class="search-box">
+                </div>
+                <div id="citiesList" class="cities-list">
+                    <!-- Cities will be populated by JavaScript -->
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Selected City Card -->
+                <section class="selected-city">
+                    <div id="cityCard" class="city-card">
+                        <div class="card-header">
+                            <div class="city-name">
+                                <h2 id="selectedCityName">Select a city</h2>
+                                <p id="selectedCityCountry" class="country">--</p>
+                            </div>
+                            <div class="aqi-display">
+                                <div id="aqiGauge" class="aqi-gauge">
+                                    <div id="aqiValue" class="aqi-value">--</div>
+                                    <div id="aqiLabel" class="aqi-label">Loading...</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-body">
+                            <!-- Current Conditions -->
+                            <div class="conditions-grid">
+                                <div class="condition-item">
+                                    <span class="label">Temperature</span>
+                                    <span id="temperature" class="value">--°C</span>
+                                </div>
+                                <div class="condition-item">
+                                    <span class="label">Humidity</span>
+                                    <span id="humidity" class="value">--%</span>
+                                </div>
+                                <div class="condition-item">
+                                    <span class="label">Wind Speed</span>
+                                    <span id="windSpeed" class="value">-- m/s</span>
+                                </div>
+                                <div class="condition-item">
+                                    <span class="label">Visibility</span>
+                                    <span id="visibility" class="value">-- km</span>
+                                </div>
+                            </div>
+
+                            <!-- Pollutants -->
+                            <div class="pollutants-section">
+                                <h3>Pollutants</h3>
+                                <div id="pollutantsGrid" class="pollutants-grid">
+                                    <!-- Pollutants will be populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- Dust Hazard Warning -->
+                            <div id="dustWarning" class="dust-warning hidden">
+                                <div class="warning-header">
+                                    <i class="fas fa-wind"></i>
+                                    <h4>Dust Hazard Warning</h4>
+                                </div>
+                                <div class="warning-body">
+                                    <p id="dustWarningText"></p>
+                                </div>
+                            </div>
+
+                            <!-- Weather Status -->
+                            <div class="weather-status">
+                                <div class="status-item">
+                                    <span class="label">Weather</span>
+                                    <span id="weatherDescription" class="value">--</span>
+                                    <i id="weatherIcon" class="fas fa-cloud"></i>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">UV Index</span>
+                                    <span id="uvIndex" class="value">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="charts-section">
+                    <div class="chart-container">
+                        <h3>AQI Trend (Last 24 Hours)</h3>
+                        <canvas id="aqiChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Pollutants Distribution</h3>
+                        <canvas id="pollutantsChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Map Section -->
+                <section class="map-section">
+                    <h3>Regional Map</h3>
+                    <div id="map" class="map-container"></div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Data sources: OpenWeatherMap API, IQAir API, NOAA Weather Data</p>
+            <p>Last updated: <span id="footerTime">--</span></p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

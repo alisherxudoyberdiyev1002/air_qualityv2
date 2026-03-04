@@ -1,0 +1,47 @@
+{
+  "name": "central-asia-air-quality-dashboard",
+  "version": "1.0.0",
+  "description": "Real-time air quality monitoring dashboard for Central Asian cities with dust hazard early warning system",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8000 -o",
+    "dev": "npx http-server -p 8000",
+    "build": "echo 'No build step required - static files only'",
+    "test": "echo 'Add tests here'"
+  },
+  "keywords": [
+    "air-quality",
+    "aqi",
+    "weather",
+    "dust-hazard",
+    "central-asia",
+    "kazakhstan",
+    "kyrgyzstan",
+    "tajikistan",
+    "turkmenistan",
+    "uzbekistan",
+    "environmental-monitoring",
+    "real-time",
+    "dashboard"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/air_qualityv2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/air_qualityv2/issues"
+  },
+  "homepage": "https://github.com/your-username/air_qualityv2#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions"
+  ]
+}
